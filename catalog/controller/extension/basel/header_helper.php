@@ -1,6 +1,6 @@
 <?php
 $this->load->language('basel/basel_theme');
-// Widhlist Items
+// Wishlist Items
 if ($this->customer->isLogged()) {
     $this->load->model('account/wishlist');
     $data['wishlist_counter'] = $this->model_account_wishlist->getTotalWishlist();
@@ -34,8 +34,10 @@ if ($this->config->get('theme_default_directory') == 'basel') {
     }
 }
 
-// Datas
+// Data
 $data['basel_header'] = $this->config->get('basel_header');
+// var_dump($data['basel_header']);
+$data['basel_header'] = 'header7';
 $promo_message0 = $this->config->get('basel_promo0');
 $data['promo_message0'] = '';
 if (isset($promo_message0[$lang_id]))
