@@ -327,7 +327,7 @@ class ControllerExtensionBaselBasel extends Controller
             'secondary_menu',
             'basel_links',
             'basel_promo0',
-            'basel_promo',
+            'basel_promo1',
             'basel_promo2',
             'top_line_style',
             'top_line_width',

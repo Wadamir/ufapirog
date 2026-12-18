@@ -42,10 +42,10 @@ $promo_message0 = $this->config->get('basel_promo0');
 $data['promo_message0'] = '';
 if (isset($promo_message0[$lang_id]))
     $data['promo_message0'] = html_entity_decode(trim($promo_message0[$lang_id]), ENT_QUOTES, 'UTF-8');
-$promo_message = $this->config->get('basel_promo');
-$data['promo_message'] = '';
-if (isset($promo_message[$lang_id]))
-    $data['promo_message'] = html_entity_decode(trim($promo_message[$lang_id]), ENT_QUOTES, 'UTF-8');
+$promo_message1 = $this->config->get('basel_promo1');
+$data['promo_message1'] = '';
+if (isset($promo_message1[$lang_id]))
+    $data['promo_message1'] = html_entity_decode(trim($promo_message1[$lang_id]), ENT_QUOTES, 'UTF-8');
 $promo_message2 = $this->config->get('basel_promo2');
 $data['promo_message2'] = '';
 if (isset($promo_message2[$lang_id]))
@@ -571,9 +571,13 @@ $data['use_custom_links'] = $this->config->get('use_custom_links');
 if ($this->config->get('use_custom_links')) {
     $basel_links = $this->config->get('basel_links');
     $data['basel_links'] = array();
-    function sortlinks($a, $b)
+    /**
+     * @param array<string, mixed> $a
+     * @param array<string, mixed> $b
+     */
+    function sortlinks(array $a, array $b): int
     {
-        return strcmp($a['sort'], $b['sort']);
+        return strcmp((string) $a['sort'], (string) $b['sort']);
     }
     usort($basel_links, 'sortlinks');
     foreach ($basel_links as $basel_link) {
@@ -699,19 +703,19 @@ if (($this->config->get('basel_top_promo_status')) && (!isset($_COOKIE['basel_to
 if ($this->cache->get('basel_mandatory_css_store_' . $this->config->get('config_store_id'))) {
     $data['basel_mandatory_css'] = $this->cache->get('basel_mandatory_css_store_' . $this->config->get('config_store_id'));
 } else {
-    $madatory_css = '.top_line {line-height:' . $this->config->get('top_line_height') . 'px;}';
-    $madatory_css .= '.header-main,.header-main .sign-in,#logo {line-height:' . $this->config->get('main_header_height') . 'px;height:' . $this->config->get('main_header_height') . 'px;}';
-    $madatory_css .= '.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,.sticky-enabled.sticky-active .sticky-header.short .header-main .sign-in,.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main #logo,.sticky-enabled.sticky-active .header6 .sticky-header.short .header-main #logo {line-height:' . $this->config->get('main_header_height_sticky') . 'px;height:' . $this->config->get('main_header_height_sticky') . 'px;}';
-    $madatory_css .= '@media (max-width: 991px) {.header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,#logo,.sticky-enabled.sticky-active .sticky-header.short .header-main #logo {line-height:' . $this->config->get('main_header_height_mobile') . 'px;height:' . $this->config->get('main_header_height_mobile') . 'px;}}';
-    /* $madatory_css .= '.table-cell.menu-cell,.main-menu:not(.vertical) > ul,.main-menu:not(.vertical) > ul > li,.main-menu:not(.vertical) > ul > li > a,.main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down,.main-menu.vertical .menu-heading {line-height:' . $this->config->get('menu_height_normal') . 'px;height:' . $this->config->get('menu_height_normal') . 'px;}'; */
-    $madatory_css .= '.table-cell.menu-cell {line-height:' . $this->config->get('menu_height_normal') . 'px;height:' . $this->config->get('menu_height_normal') . 'px;}';
-    /* $madatory_css .= '.sticky-enabled.sticky-active .table-cell.menu-cell:not(.vertical),.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li > a,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down {line-height:' . $this->config->get('menu_height_sticky') . 'px;height:' . $this->config->get('menu_height_sticky') . 'px;}'; */
-    $madatory_css .= '.sticky-enabled.sticky-active .table-cell.menu-cell:not(.vertical),.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul,.main-menu:not(.vertical) > ul > li,.main-menu:not(.vertical) > ul > li > a,.main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down {line-height:' . $this->config->get('menu_height_sticky') . 'px;height:' . $this->config->get('menu_height_sticky') . 'px;}';
+    $mandatory_css = '.top_line {line-height:' . $this->config->get('top_line_height') . 'px;}';
+    $mandatory_css .= '.header-main,.header-main .sign-in,#logo {line-height:' . $this->config->get('main_header_height') . 'px;height:' . $this->config->get('main_header_height') . 'px;}';
+    $mandatory_css .= '.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,.sticky-enabled.sticky-active .sticky-header.short .header-main .sign-in,.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main #logo,.sticky-enabled.sticky-active .header6 .sticky-header.short .header-main #logo {line-height:' . $this->config->get('main_header_height_sticky') . 'px;height:' . $this->config->get('main_header_height_sticky') . 'px;}';
+    $mandatory_css .= '@media (max-width: 991px) {.header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,#logo,.sticky-enabled.sticky-active .sticky-header.short .header-main #logo {line-height:' . $this->config->get('main_header_height_mobile') . 'px;height:' . $this->config->get('main_header_height_mobile') . 'px;}}';
+    /* $mandatory_css .= '.table-cell.menu-cell,.main-menu:not(.vertical) > ul,.main-menu:not(.vertical) > ul > li,.main-menu:not(.vertical) > ul > li > a,.main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down,.main-menu.vertical .menu-heading {line-height:' . $this->config->get('menu_height_normal') . 'px;height:' . $this->config->get('menu_height_normal') . 'px;}'; */
+    $mandatory_css .= '.table-cell.menu-cell {line-height:' . $this->config->get('menu_height_normal') . 'px;height:' . $this->config->get('menu_height_normal') . 'px;}';
+    /* $mandatory_css .= '.sticky-enabled.sticky-active .table-cell.menu-cell:not(.vertical),.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li > a,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down {line-height:' . $this->config->get('menu_height_sticky') . 'px;height:' . $this->config->get('menu_height_sticky') . 'px;}'; */
+    $mandatory_css .= '.sticky-enabled.sticky-active .table-cell.menu-cell:not(.vertical),.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul,.main-menu:not(.vertical) > ul > li,.main-menu:not(.vertical) > ul > li > a,.main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down {line-height:' . $this->config->get('menu_height_sticky') . 'px;height:' . $this->config->get('menu_height_sticky') . 'px;}';
     $search_height = round($this->config->get('menu_height_normal') * 0.7);
-    $madatory_css .= '.full-search-wrapper .search-main input,.full-search-wrapper .search-category select {height:' . $search_height . 'px;min-height:' . $search_height . 'px;}';
-    $madatory_css .= '@media (min-width: 992px) {.sticky-enabled.sticky-active .header3 .sticky-header-placeholder,.sticky-enabled.offset250 .header5 .header-main {padding-bottom:' . $this->config->get('menu_height_sticky') . 'px;}}';
-    $madatory_css .= '#logo img {max-width:' . $this->config->get('logo_maxwidth') . 'px;}';
-    $this->cache->set('basel_mandatory_css_store_' . $this->config->get('config_store_id'), $madatory_css);
+    $mandatory_css .= '.full-search-wrapper .search-main input,.full-search-wrapper .search-category select {height:' . $search_height . 'px;min-height:' . $search_height . 'px;}';
+    $mandatory_css .= '@media (min-width: 992px) {.sticky-enabled.sticky-active .header3 .sticky-header-placeholder,.sticky-enabled.offset250 .header5 .header-main {padding-bottom:' . $this->config->get('menu_height_sticky') . 'px;}}';
+    $mandatory_css .= '#logo img {max-width:' . $this->config->get('logo_maxwidth') . 'px;}';
+    $this->cache->set('basel_mandatory_css_store_' . $this->config->get('config_store_id'), $mandatory_css);
     $data['basel_mandatory_css'] = $this->cache->get('basel_mandatory_css_store_' . $this->config->get('config_store_id'));
 }
 
@@ -726,8 +730,8 @@ if ($this->config->get('basel_design_status')) {
         $styles .= '.primary-bg-color, .widget-title-style2 .widget .widget-title-separator:after, .nav-tabs.text-center.nav-tabs-sm > li.active > a:after,.nav-tabs > li > a:hover,.nav-tabs > li > a:focus,.nav-tabs > li.active > a,.nav-tabs > li.active > a:hover,.nav-tabs > li.active > a:focus {background-color:' . $this->config->get('basel_primary_accent_color') . ';}';
         $styles .= 'div.ui-slider-range.ui-widget-header, .ui-state-default, .ui-widget-content .ui-state-default {background:' . $this->config->get('basel_primary_accent_color') . ' !important;}';
         $styles .= '.primary-color-border, .nav-tabs {border-color:' . $this->config->get('basel_primary_accent_color') . '!important;}';
-        $styles .= '.top_notificaiton {background-color:' . $this->config->get('basel_top_note_bg') . ';}';
-        $styles .= '.top_notificaiton, .top_notificaiton a {color:' . $this->config->get('basel_top_note_color') . ';}';
+        $styles .= '.top_notification {background-color:' . $this->config->get('basel_top_note_bg') . ';}';
+        $styles .= '.top_notification, .top_notification a {color:' . $this->config->get('basel_top_note_color') . ';}';
         $styles .= '.top_line {background-color:' . $this->config->get('basel_top_line_bg') . ';}';
         $styles .= '.top_line, .top_line a {color:' . $this->config->get('basel_top_line_color') . ';}';
         $styles .= '.top_line .anim-underline:after, .top_line .links ul > li + li:before, .top_line .links .setting-ul > .setting-li:before {background-color:' . $this->config->get('basel_top_line_color') . ';}';

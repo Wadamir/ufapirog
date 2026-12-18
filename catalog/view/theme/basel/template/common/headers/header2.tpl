@@ -53,15 +53,15 @@
         </div>
     <?php } ?>
     <!-- $promo_message0 end -->
-    <?php if (isset($promo_message) && $promo_message !== '' && isset($promo_message2) && $promo_message2 !== '') { ?>
+    <?php if (isset($promo_message1) && $promo_message1 !== '' && isset($promo_message2) && $promo_message2 !== '') { ?>
         <div class="top_line table text-center sm-text-center xs-text-center">
             <div class="promo-message">
-                <?php if (isset($promo_message) && $promo_message !== '') { ?>
+                <?php if (isset($promo_message1) && $promo_message1 !== '') { ?>
                     <div class="icon-element is_clock">
                         <a class="shortcut-wrapper clock" href="/delivery/">
                             <div class="clock-hover">
                                 <span class="clock_time">
-                                    <?php echo $promo_message; ?>
+                                    <?php echo $promo_message1; ?>
                                 </span>
                             </div>
                         </a>

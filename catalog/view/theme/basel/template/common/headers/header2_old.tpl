@@ -52,7 +52,7 @@
                 <a class="shortcut-wrapper clock" href="/delivery/">
                     <div class="clock-hover">
                         <span class="clock_time">
-                            <?php echo $promo_message; ?>
+                            <?php echo $promo_message1; ?>
                         </span>
                     </div>
                 </a>

@@ -9774,43 +9774,43 @@ html.fl-anim .featherlight .featherlight-content {
 }
 
 /* Top promo message */
-.top_notificaiton {
+.top_notification {
 	background: #000000;
 }
 
-.top_notificaiton,
-.top_notificaiton a {
+.top_notification,
+.top_notification a {
 	color: #ffffff;
 }
 
-.top_notificaiton a {
+.top_notification a {
 	text-decoration: underline;
 }
 
-.top_notificaiton a:hover {
+.top_notification a:hover {
 	opacity: 0.8;
 }
 
-.top_notificaiton .table {
+.top_notification .table {
 	height: 40px;
 	padding: 7px 0;
 }
 
-.top_notificaiton .has-close.text-center .table {
+.top_notification .has-close.text-center .table {
 	padding-left: 25px;
 }
 
-.top_notificaiton .table-cell.text-right {
+.top_notification .table-cell.text-right {
 	min-width: 25px;
 }
 
-.top_notificaiton .table .top_promo_close {
+.top_notification .table .top_promo_close {
 	font-size: 15px;
 	font-family: Verdana, Geneva, sans-serif;
 	text-decoration: none;
 }
 
-.top_notificaiton .table .top_promo_close:hover {
+.top_notification .table .top_promo_close:hover {
 	opacity: 0.75;
 }
 

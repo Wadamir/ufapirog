@@ -276,7 +276,7 @@ foreach ($basel_resolutions as $resolution) {
             <div class="input-group">
                 <span class="input-group-addon">
                     <img src="language/<?php echo $language['code']; ?>/<?php echo $language['code']; ?>.png" title="<?php echo $language['language_id']; ?>" /></span>
-                <input class="form-control" name="settings[basel][basel_promo][<?php echo $language['language_id']; ?>]" value="<?php echo isset($basel_promo[$language['language_id']]) ? $basel_promo[$language['language_id']] : ''; ?>" />
+                <input class="form-control" name="settings[basel][basel_promo1][<?php echo $language['language_id']; ?>]" value="<?php echo isset($basel_promo1[$language['language_id']]) ? $basel_promo1[$language['language_id']] : ''; ?>" />
             </div>
         <?php } ?>
     </div>

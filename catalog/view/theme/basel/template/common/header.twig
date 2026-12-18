@@ -71,13 +71,13 @@
 {% include 'basel/template/common/mobile-nav.twig' %}
 <div class="outer-container main-wrapper">
 {% if notification_status %}
-<div class="top_notificaiton">
+<div class="top_notification">
   <div class="container{% if top_promo_close %} has-close{% endif %} {{ top_promo_width }} {{ top_promo_align }}">
     <div class="table">
     <div class="table-cell w100"><div class="ellipsis-wrap">{{ top_promo_text }}</div></div>
     {% if top_promo_close %}
     <div class="table-cell text-right">
-    <a onClick="addCookie('basel_top_promo', 1, 30);$(this).closest('.top_notificaiton').slideUp();" class="top_promo_close">&times;</a>
+    <a onClick="addCookie('basel_top_promo', 1, 30);$(this).closest('.top_notification').slideUp();" class="top_promo_close">&times;</a>
     </div>
     {% endif %}
     </div>

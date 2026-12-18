@@ -1603,13 +1603,19 @@ div.required .control-label:after {
     z-index: 12;
 }
 
-.top_line.promo-message0 {
+.top_line.promo-message0,
+.top_line.promo-message1,
+.top_line.promo-message2 {
     padding: 6px;
     line-height: 1.25;
     border-bottom: 1px solid;
 
     font-family: Phenomena, sans-serif;
     font-size: 15px;
+}
+
+.top_line.promo-message1 {
+    background-color: #c63232;
 }
 
 
@@ -1647,10 +1653,10 @@ div.required .control-label:after {
 }
 
 @media screen and (min-width: 768px) {
-    .top_line.promo-message0 { 
+    .top_line.promo-message0 {
         font-size: 20px;
     }
-    
+
     .top_line .promo-message>.icon-element {
         display: inline-block;
         vertical-align: middle;
@@ -2046,7 +2052,7 @@ div.required .control-label:after {
     /* margin-right: -10px; */
 }
 
-/* Langguage & Currency drop down */
+/* Language & Currency drop down */
 .lang-curr-wrapper {
     min-width: 240px;
     padding: 18px 20px;
@@ -2211,7 +2217,7 @@ div.required .control-label:after {
     padding: 0 12px 0 6px;
 }
 
-.contact-item>a> svg {
+.contact-item>a>svg {
     width: 18px;
     height: 18px;
     margin-right: 6px;
@@ -2222,14 +2228,14 @@ div.required .control-label:after {
     padding: 12px;
 }
 
-@media (max-width:767px){
+@media (max-width:767px) {
     .header-main .dropdown-content_new {
-        position:fixed;
-        right:10px;
-        left:10px;
-        top:80px;
-        width:auto;
-        max-width:none;
+        position: fixed;
+        right: 10px;
+        left: 10px;
+        top: 80px;
+        width: auto;
+        max-width: none;
     }
 }
 
@@ -2490,13 +2496,13 @@ div.required .control-label:after {
     display: table;
 }
 
-.sticky-enabled.sticky-active .header-wrapper {
+/* .sticky-enabled.sticky-active .header-wrapper {
     position: fixed;
     z-index: 100;
     top: 0;
     right: 0;
     left: 0;
-}
+} */
 
 .sticky-active .sticky-header {
     position: fixed;
@@ -10379,43 +10385,43 @@ html.fl-anim .featherlight .featherlight-content {
 }
 
 /* Top promo message */
-.top_notificaiton {
+.top_notification {
     background: #000000;
 }
 
-.top_notificaiton,
-.top_notificaiton a {
+.top_notification,
+.top_notification a {
     color: #ffffff;
 }
 
-.top_notificaiton a {
+.top_notification a {
     text-decoration: underline;
 }
 
-.top_notificaiton a:hover {
+.top_notification a:hover {
     opacity: 0.8;
 }
 
-.top_notificaiton .table {
+.top_notification .table {
     height: 40px;
     padding: 7px 0;
 }
 
-.top_notificaiton .has-close.text-center .table {
+.top_notification .has-close.text-center .table {
     padding-left: 25px;
 }
 
-.top_notificaiton .table-cell.text-right {
+.top_notification .table-cell.text-right {
     min-width: 25px;
 }
 
-.top_notificaiton .table .top_promo_close {
+.top_notification .table .top_promo_close {
     font-size: 15px;
     font-family: Verdana, Geneva, sans-serif;
     text-decoration: none;
 }
 
-.top_notificaiton .table .top_promo_close:hover {
+.top_notification .table .top_promo_close:hover {
     opacity: 0.75;
 }
 

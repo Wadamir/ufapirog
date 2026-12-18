@@ -152,7 +152,7 @@
     <?php require_once('catalog/view/theme/basel/template/common/mobile-nav.tpl'); ?>
     <div class="outer-container main-wrapper">
         <?php if ($notification_status) { ?>
-            <div class="top_notificaiton">
+            <div class="top_notification">
                 <div class="container<?php if ($top_promo_close) echo ' has-close'; ?> <?php echo $top_promo_width; ?> <?php echo $top_promo_align; ?>">
                     <div class="table">
                         <div class="table-cell w100">
@@ -160,7 +160,7 @@
                         </div>
                         <?php if ($top_promo_close) { ?>
                             <div class="table-cell text-right">
-                                <a onClick="addCookie('basel_top_promo', 1, 30);$(this).closest('.top_notificaiton').slideUp();" class="top_promo_close">&times;</a>
+                                <a onClick="addCookie('basel_top_promo', 1, 30);$(this).closest('.top_notification').slideUp();" class="top_promo_close">&times;</a>
                             </div>
                         <?php } ?>
                     </div>

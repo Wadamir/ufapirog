@@ -336,7 +336,7 @@ foreach ($basel_contacts as $contact) {
 //         'link'           => $link,
 //         'onclick'        => $onclick,
 //         'contact_class'   => $contact_display_class,
-//         'contact_flags'   => $bp_values, // если хочешь использовать в Twig по-отдельности
+//         'contact_flags'   => $bp_values, //  if you want to use individual breakpoint flags in Twig
 //     );
 // }
 // $data['contact_array'] = $contact_array;

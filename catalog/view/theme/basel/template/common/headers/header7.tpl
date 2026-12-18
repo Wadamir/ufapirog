@@ -33,6 +33,7 @@
                                             </span>
                                         </a>
                                         <div class="dropdown-content dropdown-right lang-curr-wrapper">
+                                            <?php /** @var string $language */ ?>
                                             <?php echo $language; ?>
                                             <?php echo $currency; ?>
                                         </div>
@@ -53,34 +54,20 @@
             </div>
         <?php } ?>
         <!-- $promo_message0 end -->
-        <?php if (isset($promo_message) && $promo_message !== '' && isset($promo_message2) && $promo_message2 !== '') { ?>
-            <div class="top_line table text-center sm-text-center xs-text-center">
-                <div class="promo-message">
-                    <?php if (isset($promo_message) && $promo_message !== '') { ?>
-                        <div class="icon-element is_clock">
-                            <a class="shortcut-wrapper clock" href="/delivery/">
-                                <div class="clock-hover">
-                                    <span class="clock_time">
-                                        <?php echo $promo_message; ?>
-                                    </span>
-                                </div>
-                            </a>
-                        </div>
-                    <?php } ?>
-                    <?php if (isset($promo_message2) && $promo_message2 !== '') { ?>
-                        <div class="icon-element is_clock">
-                            <a class="shortcut-wrapper clock" href="/delivery/">
-                                <div class="clock-hover">
-                                    <span class="clock_time">
-                                        <?php echo $promo_message2; ?>
-                                    </span>
-                                </div>
-                            </a>
-                        </div>
-                    <?php } ?>
-                </div>
+        <!-- $promo_message1 -->
+        <?php if (isset($promo_message1) && $promo_message1 !== '') { ?>
+            <div class="top_line table text-center promo-message promo-message1">
+                <?php echo $promo_message1; ?>
             </div>
         <?php } ?>
+        <!-- $promo_message1 end -->
+        <!-- $promo_message2 -->
+        <?php if (isset($promo_message2) && $promo_message2 !== '') { ?>
+            <div class="top_line table text-center promo-message promo-message2">
+                <?php echo $promo_message2; ?>
+            </div>
+        <?php } ?>
+        <!-- $promo_message2 end -->
         <!-- .top_line ends -->
     <?php } ?>
     <span class="table header-main sticky-header-placeholder hidden">&nbsp;</span>
