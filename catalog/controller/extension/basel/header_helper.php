@@ -575,7 +575,7 @@ if ($this->config->get('use_custom_links')) {
      * @param array<string, mixed> $a
      * @param array<string, mixed> $b
      */
-    function sortlinks(array $a, array $b): int
+    function sortlinks(array $a, array $b)
     {
         return strcmp((string) $a['sort'], (string) $b['sort']);
     }
