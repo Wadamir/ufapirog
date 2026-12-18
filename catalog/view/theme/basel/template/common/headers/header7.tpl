@@ -1,4 +1,4 @@
-<div class="header-wrapper header2 fixed-header-possible">
+<div class="header-wrapper header7 fixed-header-possible">
     <?php if ($top_line_style) { ?>
         <div class="top_line d-none hidden">
             <div class="container <?php echo $top_line_width; ?>">
